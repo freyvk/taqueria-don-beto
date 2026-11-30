@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAQUERÍA DON BETO - SIMULADOR 4.0</title>
+  <style>
+    /* Estilo sencillo y clásico tipo proyecto escolar */
+    * {
+      box-sizing: border-box;
+      font-family: Verdana, Arial, sans-serif;
+    }
+    body {
+      background-color: #fdf6e3;
+      color: #111111;
+      margin: 0;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+    }
+    .caja-principal {
+      width: 100%;
+      max-width: 780px;
+      background-color: #ffffff;
+      border: 2px solid #000000;
+      padding: 18px;
+    }
+    .encabezado {
+      background-color: #e6d5b8;
+      border: 2px solid #000000;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .encabezado h1 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      color: #800000;
+    }
+    .integrantes {
+      font-size: 11px;
+      color: #333333;
+      margin: 0;
+    }
+    /* Barra de variables */
+    .barra-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+      background-color: #f4f4f4;
+      border: 2px solid #000000;
+      padding: 10px;
+    }
+    .stat-item {
+      flex: 1 1 120px;
+      background-color: #ffffff;
+      border: 2px solid #000000;
+      padding: 6px;
+      text-align: center;
+    }
+    .stat-titulo {
+      font-size: 11px;
+      font-weight: bold;
+      display: block;
+    }
+    .stat-valor {
+      font-size: 15px;
+      font-weight: bold;
+      color: #006400;
+      margin-top: 3px;
+      display: block;
+    }
+    .rojo {
+      color: #cc0000 !important;
+    }
+    /* Contenido y botones simples */
+    .pantalla {
+      border: 2px solid #000000;
+      padding: 16px;
+      background-color: #fffdf7;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 18px;
+      color: #800000;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 6px;
+    }
+    p, li {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      background-color: #eeeeee;
+      color: #000000;
+      border: 2px solid #000000;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: left;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #ffd966;
+    }
+    .btn-accion {
+      display: inline-block;
+      width: auto;
+      background-color: #800000;
+      color: #ffffff;
+      border: 2px solid #000000;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-accion:hover {
+      background-color: #a52a2a;
+    }
+    .btn-saltar {
+      background-color: #dddddd;
+      color: #222222;
+      border: 2px solid #000000;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .caja-info {
+      background-color: #f4f4f4;
+      border: 2px solid #000000;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    /* Estilos del Minijuego */
+    .hud-juego {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #e6d5b8;
+      border: 2px solid #000000;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .canvas-contenedor {
+      width: 100%;
+      border: 2px solid #000000;
+      background-color: #fff8dc;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 320px;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="caja-principal">
+    <!-- Encabezado -->
+    <div class="encabezado">
+      <h1>🌮 TAQUERÍA DON BETO - SIMULADOR 4.0</h1>
+      <p class="integrantes">
+        Equipo: Lozada Celis Ernesto, Freije Novak María Sofía, Marquez Cabrera Guillermo Tadeo, Hernández Estrada Carlos Jesús
+      </p>
+    </div>
+
+    <!-- Barra superior de 5 variables -->
+    <div class="barra-stats" id="barra-stats" style="display: none;">
+      <div class="stat-item">
+        <span class="stat-titulo">Presupuesto</span>
+        <span class="stat-valor" id="v-presupuesto">$65,000</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-titulo">Productividad</span>
+        <span class="stat-valor" id="v-productividad">50%</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-titulo">Competitividad</span>
+        <span class="stat-valor" id="v-competitividad">40%</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-titulo">Satisfacción</span>
+        <span class="stat-valor" id="v-satisfaccion">55%</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-titulo">Empleo</span>
+        <span class="stat-valor" id="v-empleo">5</span>
+      </div>
+    </div>
+
+    <!-- Contenedor dinámico de pantallas -->
+    <div class="pantalla" id="pantalla"></div>
+  </div>
+
+  <script>
+    // Variables principales del simulador
+    let estado = {
+      presupuesto: 65000,
+      productividad: 50,
+      competitividad: 40,
+      satisfaccion: 55,
+      empleo: 5,
+      puntosTech: 0,
+      paso: 0
+    };
+
+    // Las 5 decisiones del proyecto
+    const decisiones = [
+      {
+        titulo: "Decisión 1: Canal digital de pedidos",
+        pregunta: "La competencia se está llevando a tus clientes con sus plataformas digitales. ¿Cómo vas a recibir los pedidos?",
+        opciones: [
+          {
+            texto: "A) Desarrollar una aplicación web propia (-$20,000)",
+            costo: -20000, prod: 20, comp: 20, sat: 15, emp: 0, tech: 2,
+            detalle: "Gastas $20,000 en la app web. Te pones al nivel de la competencia y automatizas los pedidos. Presupuesto -$20,000 | Productividad +20% | Competitividad +20% | Satisfacción +15%."
+          },
+          {
+            texto: "B) Usar WhatsApp Business ($0)",
+            costo: 0, prod: 5, comp: 10, sat: 10, emp: 0, tech: 1,
+            detalle: "No gastas dinero inicial. Mejora la atención directa con los clientes, aunque en hora pico es algo lento. Presupuesto $0 | Productividad +5% | Competitividad +10% | Satisfacción +10%."
+          },
+          {
+            texto: "C) Mantener la forma tradicional ($0)",
+            costo: 0, prod: 0, comp: -20, sat: -10, emp: 0, tech: 0,
+            detalle: "No usas ninguna tecnología. Sigues perdiendo clientes frente a las taquerías digitales. Presupuesto $0 | Competitividad -20% | Satisfacción -10%."
+          }
+        ]
+      },
+      {
+        titulo: "Decisión 2: Sistema POS en la nube",
+        pregunta: "¿Implementarás un sistema POS (Punto de Venta) en la nube para gestionar pedidos, cobros e inventarios?",
+        opciones: [
+          {
+            texto: "A) Sí, instalar sistema POS en la nube (-$12,000)",
+            costo: -12000, prod: 25, comp: 15, sat: 10, emp: 0, tech: 2,
+            detalle: "Inviertes $12,000. Se eliminan errores en comandas y controlas los ingredientes en tiempo real. Presupuesto -$12,000 | Productividad +25% | Competitividad +15% | Satisfacción +10%."
+          },
+          {
+            texto: "B) No, continuar anotando todo manualmente ($0)",
+            costo: 0, prod: -15, comp: -10, sat: -10, emp: 0, tech: 0,
+            detalle: "No gastas dinero, pero siguen los errores en cuentas y mermas de insumos. Presupuesto $0 | Productividad -15% | Competitividad -10% | Satisfacción -10%."
+          }
+        ]
+      },
+      {
+        titulo: "Decisión 3: Optimización de entregas",
+        pregunta: "Los pedidos aumentaron, pero algunos llegan tarde y los tacos se enfrían. ¿Qué haces?",
+        opciones: [
+          {
+            texto: "A) Comprar software para optimizar rutas de entrega (-$10,000)",
+            costo: -10000, prod: 15, comp: 15, sat: 25, emp: 0, tech: 2,
+            detalle: "Gastas $10,000. Los repartidores usan rutas rápidas por GPS y la comida llega caliente. Presupuesto -$10,000 | Productividad +15% | Competitividad +15% | Satisfacción +25%."
+          },
+          {
+            texto: "B) Contratar más repartidores sin tecnología (-$18,000)",
+            costo: -18000, prod: 5, comp: 5, sat: 10, emp: 2, tech: 0,
+            detalle: "Gastas $18,000 en sueldos. Cubres la demanda y subes el empleo, pero gastas mucho dinero. Presupuesto -$18,000 | Empleo +2 | Satisfacción +10%."
+          },
+          {
+            texto: "C) No implementar ningún cambio ($0)",
+            costo: 0, prod: -5, comp: -15, sat: -25, emp: 0, tech: 0,
+            detalle: "Los tacos llegan fríos y los clientes se quejan en redes. Presupuesto $0 | Competitividad -15% | Satisfacción -25%."
+          }
+        ]
+      },
+      {
+        titulo: "Decisión 4: Fidelización de clientes",
+        pregunta: "¿Cómo vas a lograr que los clientes regresen seguido a la taquería?",
+        opciones: [
+          {
+            texto: "A) Promocionar el local en redes sociales (-$6,000)",
+            costo: -6000, prod: 0, comp: 15, sat: 5, emp: 0, tech: 1,
+            detalle: "Inviertes $6,000 en anuncios locales. Llegan clientes nuevos los fines de semana. Presupuesto -$6,000 | Competitividad +15% | Satisfacción +5%."
+          },
+          {
+            texto: "B) Crear promociones y cupones digitales para frecuentes (-$8,000)",
+            costo: -8000, prod: 10, comp: 20, sat: 20, emp: 0, tech: 2,
+            detalle: "Inviertes $8,000 en un sistema de puntos digitales. Aumenta mucho la recompra. Presupuesto -$8,000 | Productividad +10% | Competitividad +20% | Satisfacción +20%."
+          },
+          {
+            texto: "C) Esperar recomendación de boca en boca ($0)",
+            costo: 0, prod: 0, comp: -10, sat: 0, emp: 0, tech: 0,
+            detalle: "No inviertes en publicidad y creces muy lento frente a la competencia. Presupuesto $0 | Competitividad -10%."
+          }
+        ]
+      },
+      {
+        titulo: "Decisión 5: Capacitación del personal",
+        pregunta: "Tus trabajadores necesitan adaptarse a los nuevos procesos digitales. ¿Qué decides?",
+        opciones: [
+          {
+            texto: "A) Capacitar al personal actual en herramientas digitales (-$7,000)",
+            costo: -7000, prod: 20, comp: 15, sat: 10, emp: 0, tech: 2,
+            detalle: "Gastas $7,000 en cursos prácticos. Tus 5 empleados aprenden a usar todo sin despidos. Presupuesto -$7,000 | Productividad +20% | Competitividad +15% | Satisfacción +10%."
+          },
+          {
+            texto: "B) Contratar a un especialista digital externo (-$15,000)",
+            costo: -15000, prod: 10, comp: 10, sat: 5, emp: 1, tech: 1,
+            detalle: "Gastas $15,000. Resuelves lo técnico rápido, pero los demás empleados dependen de él. Presupuesto -$15,000 | Empleo +1 | Productividad +10%."
+          },
+          {
+            texto: "C) Seguir manteniendo el modelo tradicional ($0)",
+            costo: 0, prod: -20, comp: -15, sat: -10, emp: 0, tech: 0,
+            detalle: "El equipo no sabe usar las herramientas digitales y vuelve al papel. Presupuesto $0 | Productividad -20% | Competitividad -15%."
+          }
+        ]
+      }
+    ];
+
+    function actualizarBarra() {
+      const pEl = document.getElementById("v-presupuesto");
+      pEl.textContent = (estado.presupuesto < 0 ? "-$" : "$") + Math.abs(estado.presupuesto).toLocaleString("es-MX");
+      if (estado.presupuesto < 0) {
+        pEl.classList.add("rojo");
+      } else {
+        pEl.classList.remove("rojo");
+      }
+      document.getElementById("v-productividad").textContent = Math.max(0, estado.productividad) + "%";
+      document.getElementById("v-competitividad").textContent = Math.max(0, estado.competitividad) + "%";
+      document.getElementById("v-satisfaccion").textContent = Math.max(0, estado.satisfaccion) + "%";
+      document.getElementById("v-empleo").textContent = estado.empleo;
+    }
+
+    // 1. Pantalla de Inicio
+    function mostrarInicio() {
+      document.getElementById("barra-stats").style.display = "none";
+      document.getElementById("pantalla").innerHTML = `
+        <h2>Situación Inicial e Instrucciones</h2>
+        <p>Eres el dueño de la taquería tradicional <strong>"Don Beto"</strong>. En los últimos años, la competencia se ha llevado a tus clientes gracias a sus negocios digitales.</p>
+        <div class="caja-info">
+          <ul>
+            <li><strong>Recursos iniciales:</strong> Crédito bancario de <strong>$65,000</strong> y <strong>5 empleados</strong> (2 cocineros, 2 meseros y 1 lavatrastes).</li>
+            <li><strong>Objetivo:</strong> Digitalizar tu taquería tomando 5 decisiones para subir productividad y satisfacción sin quedarte sin dinero.</li>
+            <li><strong>Extra:</strong> Entre cada decisión atenderás la hora pico lanzando tacos a los clientes durante 30 segundos para ganar propinas.</li>
+          </ul>
+        </div>
+        <button class="btn-accion" onclick="iniciarJuego()">Empezar</button>
+      `;
+    }
+
+    function iniciarJuego() {
+      estado = {
+        presupuesto: 65000,
+        productividad: 50,
+        competitividad: 40,
+        satisfaccion: 55,
+        empleo: 5,
+        puntosTech: 0,
+        paso: 0
+      };
+      document.getElementById("barra-stats").style.display = "flex";
+      actualizarBarra();
+      mostrarDecision();
+    }
+
+    // 2. Mostrar Decisión
+    function mostrarDecision() {
+      const d = decisiones[estado.paso];
+      let botonesHtml = "";
+      for (let i = 0; i < d.opciones.length; i++) {
+        botonesHtml += `<button class="btn" onclick="elegirOpcion(${i})">${d.opciones[i].texto}</button>`;
+      }
+
+      document.getElementById("pantalla").innerHTML = `
+        <h2>${d.titulo} (Paso ${estado.paso + 1} de 5)</h2>
+        <p>${d.pregunta}</p>
+        <div>${botonesHtml}</div>
+      `;
+    }
+
+    // 3. Consecuencia tras elegir
+    function elegirOpcion(indice) {
+      const d = decisiones[estado.paso];
+      const op = d.opciones[indice];
+
+      estado.presupuesto += op.costo;
+      estado.productividad += op.prod;
+      estado.competitividad += op.comp;
+      estado.satisfaccion += op.sat;
+      estado.empleo += op.emp;
+      estado.puntosTech += op.tech;
+      actualizarBarra();
+
+      const esUltima = (estado.paso === decisiones.length - 1);
+      const textoBoton = esUltima ? "Ver Resultado Final" : "Atender hora pico (Minijuego 30s)";
+      const accionBoton = esUltima ? "mostrarFinal()" : "iniciarMinijuego()";
+
+      document.getElementById("pantalla").innerHTML = `
+        <h2>Consecuencia de tu decisión</h2>
+        <div class="caja-info">
+          <p><strong>Elegiste:</strong> ${op.texto}</p>
+          <p>${op.detalle}</p>
+        </div>
+        <button class="btn-accion" onclick="${accionBoton}">${textoBoton}</button>
+      `;
+    }
+
+    // 4. MINIJUEGO DE LANZAR TACOS (30 segundos)
+    let animId = null;
+    let timerId = null;
+
+    function iniciarMinijuego() {
+      document.getElementById("pantalla").innerHTML = `
+        <h2>🌮 ¡Hora Pico! Lanza tacos a los clientes</h2>
+        <p style="margin: 0 0 8px 0; font-size: 13px;">Haz clic o toca sobre los clientes que pasan para lanzarles tacos antes de que se acabe el tiempo.</p>
+        <div class="hud-juego">
+          <span>Tiempo: <span id="mj-tiempo">30</span>s</span>
+          <span>Tacos servidos: <span id="mj-tacos">0</span> 🌮</span>
+          <button class="btn-saltar" id="btn-saltar">Saltar tiempo</button>
+        </div>
+        <div class="canvas-contenedor">
+          <canvas id="canvas-tacos"></canvas>
+        </div>
+      `;
+
+      const canvas = document.getElementById("canvas-tacos");
+      const ctx = canvas.getContext("2d");
+
+      // Ajustar tamaño real del canvas al contenedor
+      function ajustarCanvas() {
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = 320;
+      }
+      ajustarCanvas();
+      window.addEventListener("resize", ajustarCanvas);
+
+      let tiempoRestante = 30;
+      let tacosServidos = 0;
+      let juegoActivo = true;
+
+      const emojisClientes = ["🧑", "👩", "🧔", "👵", "👨"];
+      let clientes = [];
+      let tacosVolando = [];
+      let textosFlotantes = [];
+
+      // Crear clientes iniciales
+      function crearCliente() {
+        const vaDerecha = Math.random() > 0.5;
+        return {
+          x: vaDerecha ? -30 : canvas.width + 30,
+          y: 45 + Math.random() * 140,
+          vx: (vaDerecha ? 1 : -1) * (1.8 + Math.random() * 2.2),
+          emoji: emojisClientes[Math.floor(Math.random() * emojisClientes.length)],
+          radio: 24
+        };
+      }
+
+      for (let i = 0; i < 4; i++) {
+        let c = crearCliente();
+        c.x = 60 + Math.random() * (canvas.width - 120);
+        clientes.push(c);
+      }
+
+      // Disparar taco hacia las coordenadas del clic/toque
+      function lanzarTaco(clientX, clientY) {
+        if (!juegoActivo) return;
+        const rect = canvas.getBoundingClientRect();
+        const targetX = (clientX - rect.left) * (canvas.width / rect.width);
+        const targetY = (clientY - rect.top) * (canvas.height / rect.height);
+
+        const startX = canvas.width / 2;
+        const startY = canvas.height - 30;
+
+        const dx = targetX - startX;
+        const dy = targetY - startY;
+        const dist = Math.hypot(dx, dy) || 1;
+        const velocidad = 11;
+
+        tacosVolando.push({
+          x: startX,
+          y: startY,
+          vx: (dx / dist) * velocidad,
+          vy: (dy / dist) * velocidad
+        });
+      }
+
+      canvas.addEventListener("click", function(e) {
+        lanzarTaco(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener("touchstart", function(e) {
+        e.preventDefault();
+        if (e.touches.length > 0) {
+          lanzarTaco(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      // Temporizador de 30 segundos
+      timerId = setInterval(() => {
+        tiempoRestante--;
+        const tEl = document.getElementById("mj-tiempo");
+        if (tEl) tEl.textContent = tiempoRestante;
+        if (tiempoRestante <= 0) {
+          terminarMinijuego();
+        }
+      }, 1000);
+
+      document.getElementById("btn-saltar").onclick = terminarMinijuego;
+
+      function terminarMinijuego() {
+        if (!juegoActivo) return;
+        juegoActivo = false;
+        clearInterval(timerId);
+        cancelAnimationFrame(animId);
+        window.removeEventListener("resize", ajustarCanvas);
+
+        // Calcular bono por desempeño
+        const bonoDinero = Math.floor(tacosServidos / 5) * 500;
+        const bonoSat = tacosServidos >= 10 ? 3 : (tacosServidos >= 5 ? 2 : 1);
+
+        estado.presupuesto += bonoDinero;
+        estado.satisfaccion += bonoSat;
+        actualizarBarra();
+
+        document.getElementById("pantalla").innerHTML = `
+          <h2>⏱️ ¡Se acabó la hora pico!</h2>
+          <div class="caja-info">
+            <p><strong>Tacos entregados a tiempo:</strong> ${tacosServidos} 🌮</p>
+            <p><strong>Bono obtenido:</strong> +$${bonoDinero.toLocaleString("es-MX")} en propinas y +${bonoSat}% en Satisfacción del cliente.</p>
+          </div>
+          <button class="btn-accion" onclick="siguienteDecision()">Continuar a la siguiente decisión</button>
+        `;
+      }
+
+      // Bucle principal de animación del minijuego
+      function loop() {
+        if (!juegoActivo) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Dibujar mostrador abajo
+        ctx.fillStyle = "#d2b48c";
+        ctx.fillRect(0, canvas.height - 45, canvas.width, 45);
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height - 45);
+        ctx.lineTo(canvas.width, canvas.height - 45);
+        ctx.stroke();
+
+        // Dibujar puesto/taquero abajo al centro
+        ctx.font = "34px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("👨‍🍳", canvas.width / 2, canvas.height - 22);
+
+        // Mover y dibujar clientes
+        for (let i = 0; i < clientes.length; i++) {
+          let c = clientes[i];
+          c.x += c.vx;
+
+          // Rebotar en los bordes para que siempre haya clientes en pantalla
+          if (c.x < 25 && c.vx < 0) c.vx *= -1;
+          if (c.x > canvas.width - 25 && c.vx > 0) c.vx *= -1;
+
+          ctx.font = "36px Arial";
+          ctx.fillText(c.emoji, c.x, c.y);
+
+          // Globito simple pidiendo taco
+          ctx.font = "12px Verdana";
+          ctx.fillStyle = "#000000";
+          ctx.fillText("¡Taco!", c.x, c.y - 24);
+        }
+
+        // Mover y dibujar tacos volando
+        for (let i = tacosVolando.length - 1; i >= 0; i--) {
+          let t = tacosVolando[i];
+          t.x += t.vx;
+          t.y += t.vy;
+
+          ctx.font = "28px Arial";
+          ctx.fillText("🌮", t.x, t.y);
+
+          // Verificar colisión con algún cliente
+          let impacto = false;
+          for (let j = 0; j < clientes.length; j++) {
+            let c = clientes[j];
+            if (Math.hypot(t.x - c.x, t.y - c.y) < c.radio + 12) {
+              tacosServidos++;
+              const countEl = document.getElementById("mj-tacos");
+              if (countEl) countEl.textContent = tacosServidos;
+
+              textosFlotantes.push({
+                x: c.x,
+                y: c.y - 10,
+                vida: 30
+              });
+
+              // Reemplazar cliente atendido por uno nuevo
+              clientes[j] = crearCliente();
+              impacto = true;
+              break;
+            }
+          }
+
+          if (impacto || t.x < -20 || t.x > canvas.width + 20 || t.y < -20 || t.y > canvas.height + 20) {
+            tacosVolando.splice(i, 1);
+          }
+        }
+
+        // Dibujar avisos "+1 Taco!"
+        for (let i = textosFlotantes.length - 1; i >= 0; i--) {
+          let tf = textosFlotantes[i];
+          tf.y -= 1;
+          tf.vida--;
+          ctx.font = "bold 14px Verdana";
+          ctx.fillStyle = "#006400";
+          ctx.fillText("+1 Taco!", tf.x, tf.y);
+          if (tf.vida <= 0) {
+            textosFlotantes.splice(i, 1);
+          }
+        }
+
+        animId = requestAnimationFrame(loop);
+      }
+
+      loop();
+    }
+
+    function siguienteDecision() {
+      estado.paso++;
+      mostrarDecision();
+    }
+
+    // 5. Pantalla Final con los 3 posibles desenlaces
+    function mostrarFinal() {
+      let titulo = "";
+      let resumen = "";
+      let expEconomica = "";
+      let expTecnologica = "";
+      let colorTitulo = "#800000";
+
+      if (estado.presupuesto < 0 || estado.puntosTech <= 3) {
+        titulo = "🚨 FINAL: ¡CRISIS!";
+        colorTitulo = "#cc0000";
+        resumen = "Se administraron mal los recursos o la falta de inversión tecnológica impidió competir en la economía digital.";
+        expTecnologica = "Consecuencia tecnológica: El rezago frente a la Cuarta Revolución Industrial dejó a la taquería sin canales digitales ni automatización operativa.";
+        expEconomica = "Consecuencia económica: Pérdida de clientes frente a la competencia y falta de liquidez para pagar el crédito bancario de $65,000.";
+      } else if (estado.puntosTech >= 7 && estado.productividad >= 85 && estado.satisfaccion >= 85) {
+        titulo = "🏆 FINAL: ¡ÉXITO!";
+        colorTitulo = "#006400";
+        resumen = "La Taquería 'Don Beto' logra aumentar las ventas, mejorar el servicio y optimizar sus operaciones.";
+        expTecnologica = "Consecuencia tecnológica: Se integraron exitosamente pedidos digitales, POS en la nube, rutas GPS y capacitación al personal sin despedir trabajadores.";
+        expEconomica = "Consecuencia económica: Se aprovechó el crédito de $65,000 con retorno positivo, reduciendo mermas y aumentando la rentabilidad del negocio.";
+      } else {
+        titulo = "⚖️ FINAL: TRANSFORMACIÓN PARCIAL";
+        colorTitulo = "#b36b00";
+        resumen = "Se incorporan algunas tecnologías, pero quedan problemas operativos por resolver.";
+        expTecnologica = "Consecuencia tecnológica: Existen herramientas digitales aisladas, pero faltó integración en cocina o capacitación completa del equipo.";
+        expEconomica = "Consecuencia económica: El negocio sobrevive y cubre su crédito bancario, aunque mantiene costos operativos altos frente a líderes digitales.";
+      }
+
+      document.getElementById("pantalla").innerHTML = `
+        <h2 style="color: ${colorTitulo};">${titulo}</h2>
+        <p><strong>${resumen}</strong></p>
+        <div class="caja-info">
+          <p>${expTecnologica}</p>
+          <p>${expEconomica}</p>
+        </div>
+        <button class="btn-accion" onclick="mostrarInicio()">Reiniciar Simulador</button>
+      `;
+    }
+
+    window.onload = function() {
+      mostrarInicio();
+    };
+  </script>
+</body>
+</html>
